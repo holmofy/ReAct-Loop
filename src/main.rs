@@ -306,12 +306,14 @@ impl ReActAgent {
 
         // 如果没有找到明确的动作格式，尝试从内容推断
         if response.contains("搜索") || response.contains("查询") {
+            eprintln!("未解析到Action，尝试根据内容推断Action: 搜索|查询");
             return Ok(Action::Search {
                 query: "相关信息".to_string(),
             });
         }
 
         if response.contains("计算") {
+            eprintln!("未解析到Action，尝试根据内容推断Action: 计算");
             return Ok(Action::Calculate {
                 expression: "1+1".to_string(),
             });
